@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Happy 19th Birthday Zarapetir! 💖🎉</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffd1ff, #fbc2eb);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #4a3f43;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #hearts-container {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 1.4rem;
+      opacity: 0.75;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0.85; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    /* Tombol Musik Melayang */
+    #music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 99;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #ff8fa3;
+      color: #d6336c;
+      padding: 8px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      display: none;
+    }
+
+    /* Layar Pembuka Lockscreen Keypad */
+    #welcome-screen {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 30px 24px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      box-shadow: 0 15px 35px rgba(214, 51, 108, 0.2);
+      max-width: 92%;
+      width: 360px;
+    }
+
+    #welcome-screen h1 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+      color: #d6336c;
+    }
+
+    #welcome-screen p {
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      color: #5c4b51;
+    }
+
+    /* 4 Titik Indikator PIN */
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #ff758f;
+      background: transparent;
+      transition: all 0.2s ease;
+    }
+
+    .dot.filled {
+      background: #ff4d6d;
+      transform: scale(1.15);
+      box-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+    }
+
+    #error-msg {
+      color: #e63946;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      min-height: 20px;
+      visibility: hidden;
+    }
+
+    /* Keypad Angka 3 Kolom */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 250px;
+      margin: 0 auto;
+    }
+
+    .key-btn {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 1.5px solid #ffc2d1;
+      background: #fff0f3;
+      color: #c9184a;
+      font-size: 1.35rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(214, 51, 108, 0.1);
+      transition: transform 0.12s, background 0.15s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .key-btn:active {
+      transform: scale(0.9);
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .key-btn.action-btn {
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.7);
+      border-color: #ffb3c1;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-8px); }
+    }
+
+    .shake {
+      animation: shake 0.35s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      color: white;
+      border: none;
+      padding: 13px 28px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 77, 109, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(255, 77, 109, 0.55);
+    }
+
+    /* Konten Utama */
+    #main-content {
+      position: relative;
+      z-index: 2;
+      display: none;
+      text-align: center;
+      padding: 30px 20px 70px;
+      max-width: 650px;
+      width: 100%;
+    }
+
+    .party-banner {
+      font-size: 1.6rem;
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .badge-age {
+      display: inline-block;
+      background: #fff0f3;
+      color: #c9184a;
+      border: 1.5px solid #ff8fa3;
+      padding: 5px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 10px rgba(214, 51, 108, 0.1);
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+      color: #6c585e;
+      font-weight: 500;
+    }
+
+    /* Galeri Foto Polaroid */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .polaroid {
+      background: white;
+      padding: 10px 10px 18px 10px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(180, 40, 80, 0.15);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-2deg); }
+    .polaroid:nth-child(even) { transform: rotate(2deg); }
+
+    .polaroid:hover {
+      transform: scale(1.06) rotate(0deg);
+      box-shadow: 0 14px 30px rgba(214, 51, 108, 0.28);
+      z-index: 10;
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .caption {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #555;
+    }
+
+    /* Section Card Umum */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 22px;
+      padding: 25px 20px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 25px rgba(214, 51, 108, 0.15);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+    }
+
+    /* Kartu Alasan Sayang */
+    .reasons-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .reason-item {
+      background: #fff0f3;
+      border: 1.5px solid #ffb3c1;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #c9184a;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .reason-item:hover {
+      transform: translateY(-2px);
+      background: #ffe5ec;
+    }
+
+    .reason-item.revealed {
+      background: white;
+      color: #4a3f43;
+      border-color: #ff4d6d;
+    }
+
+    /* Kue & Tiup Lilin */
+    .cake-visual {
+      font-size: 4rem;
+      position: relative;
+      display: inline-block;
+      margin: 12px 0;
+    }
+
+    .flame {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.8rem;
+      animation: flicker 0.4s infinite alternate;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+      100% { transform: translateX(-50%) scale(1.15) rotate(3deg); }
+    }
+
+    /* Kartu Surat Ucapan */
+    .letter-section {
+      margin-bottom: 25px;
+    }
+
+    #letter-card {
+      display: none;
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 28px 24px;
+      border-radius: 20px;
+      text-align: left;
+      line-height: 1.75;
+      box-shadow: 0 12px 30px rgba(180, 40, 80, 0.18);
+      border: 2px dashed #ff8fa3;
+      animation: fadeIn 0.6s ease;
+    }
+
+    #letter-card h3 {
+      color: #c9184a;
+      margin-bottom: 14px;
+      font-size: 1.25rem;
+    }
+
+    #letter-card p {
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+      color: #4a3f43;
+    }
+
+    .love-counter {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      color: #d6336c;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FILE LAGU WESTLIFE -->
+  <audio id="bg-music" src="lagu.mp3" loop preload="auto"></audio>
+
+  <div id="hearts-container"></div>
+
+  <!-- TOMBOL MUSIK -->
+  <button id="music-btn" onclick="toggleMusik()">🎵 Musik: ON</button>
+
+  <!-- 1. LAYAR PEMBUKA LOCKSCREEN PIN -->
+  <div id="welcome-screen">
+    <div style="font-size: 2.2rem; margin-bottom: 6px;">🔒💖</div>
+    <h1>Hai Zarapetir! ✨</h1>
+    <p>Pencet PIN rahasia dulu yaa buat buka kejutanmu (Hint: Tanggal ultah kamu) 🤍</p>
+
+    <!-- 4 Titik Indikator -->
+    <div class="pin-dots">
+      <div class="dot" id="dot-1"></div>
+      <div class="dot" id="dot-2"></div>
+      <div class="dot" id="dot-3"></div>
+      <div class="dot" id="dot-4"></div>
+    </div>
+
+    <div id="error-msg">Ups, PIN salah nih mbul! Coba lagi 😜</div>
+
+    <!-- Tombol Keypad Angka -->
+    <div class="keypad">
+      <button class="key-btn" onclick="pencetAngka('1')">1</button>
+      <button class="key-btn" onclick="pencetAngka('2')">2</button>
+      <button class="key-btn" onclick="pencetAngka('3')">3</button>
+      <button class="key-btn" onclick="pencetAngka('4')">4</button>
+      <button class="key-btn" onclick="pencetAngka('5')">5</button>
+      <button class="key-btn" onclick="pencetAngka('6')">6</button>
+      <button class="key-btn" onclick="pencetAngka('7')">7</button>
+      <button class="key-btn" onclick="pencetAngka('8')">8</button>
+      <button class="key-btn" onclick="pencetAngka('9')">9</button>
+      <button class="key-btn action-btn" onclick="resetPin()">C</button>
+      <button class="key-btn" onclick="pencetAngka('0')">0</button>
+      <button class="key-btn action-btn" onclick="hapusAngka()">⌫</button>
+    </div>
+  </div>
+
+  <!-- 2. KONTEN UTAMA -->
+  <div id="main-content">
+    <div class="party-banner">🎊🎈🎂🎈🎊</div>
+    <div class="badge-age">✨ 19th Chapter of Zarapetir ✨</div>
+    <h1 style="color: #c9184a; font-size: 2.05rem; text-shadow: 0 2px 10px rgba(255,255,255,0.8);">Happy Birthday, Zarapetir! 💖</h1>
+    <p class="subtitle">Coba klik semua foto & kartu di bawah ini yaa ✨</p>
+
+    <!-- GALERI 4 FOTO -->
+    <div class="gallery">
+      <div class="polaroid" onclick="percikanKecil()">
+        <img src="1.jpeg" alt="Kenangan 1">
+        <div class="caption">Momen Favorit #1 💕</div>
+      </div>
+
+      <div class="polaroid" onclick="percikanKecil()">
+        <img src="2.jpeg" alt="Kenangan 2">
+        <div class="caption">Selalu Bahagia ✨</div>
+      </div>
+
+      <div class="polaroid" onclick="percikanKecil()">
+        <img src="3.jpeg" alt="Kenangan 3">
+        <div class="caption">Senyum Terindah 😊</div>
+      </div>
+
+      <div class="polaroid" onclick="percikanKecil()">
+        <img src="4.jpeg" alt="Kenangan 4">
+        <div class="caption">Mbul Kesayangan 🤍</div>
+      </div>
+    </div>
+
+    <!-- 3. KARTU ALASAN SAYANG -->
+    <div class="glass-card">
+      <h3 style="color: #d6336c;">5 Hal Tentang Zarapetir 🤍</h3>
+      <p style="font-size: 0.88rem; color: #6c585e; margin-top: 4px;">Klik satu-satu kotaknya buat buka isinya yaa!</p>
+      <div class="reasons-grid">
+        <div class="reason-item" onclick="bukaAlasan(this, '1. Kamu itu baik hati banget, tulus, dan selalu bikin suasana jadi hangat 🤍')">🔒 Klik untuk buka #1</div>
+        <div class="reason-item" onclick="bukaAlasan(this, '2. Paling cantik, imut, gemes, dan ngangenin setiap hari (apalagi pas mode mbul) 🥰')">🔒 Klik untuk buka #2</div>
+        <div class="reason-item" onclick="bukaAlasan(this, '3. Ketawa dan senyum kamu itu moodbooster paling ampuh buat nduttt ✨')">🔒 Klik untuk buka #3</div>
+        <div class="reason-item" onclick="bukaAlasan(this, '4. Kamu selalu berusaha kasih yang terbaik di setiap hal yang kamu jalanin 💪💖')">🔒 Klik untuk buka #4</div>
+        <div class="reason-item" onclick="bukaAlasan(this, '5. Pokoknya nduttt selalu bangga, selalu sayang, dan selalu maunya kamu in every universe 🤍')">🔒 Klik untuk buka #5</div>
+      </div>
+    </div>
+
+    <!-- 4. FITUR TIUP LILIN -->
+    <div class="glass-card">
+      <h3 style="color: #d6336c; margin-bottom: 5px;">Make a Wish dulu! ✨</h3>
+      <p id="wish-text" style="font-size: 0.9rem; margin-bottom: 8px;">Pejamkan mata, berdoa dalam hati, lalu tiup lilinnya yaa...</p>
+      
+      <div class="cake-visual">
+        <span id="candle-flame" class="flame">🔥</span>
+        🎂
+      </div>
+      <br>
+      <button id="btn-blow" class="btn-primary" onclick="tiupLilin()">Tiup Lilinnya 🌬️</button>
+    </div>
+
+    <!-- 5. AMPLOP SURAT UCAPAN -->
+    <div class="letter-section">
+      <button id="btn-letter" class="btn-primary" onclick="bukaSurat()">Buka Surat Buat Kamu 💌</button>
+
+      <div id="letter-card">
+        <h3>hai mbul, selamat ulang tahun ke 19 ya ! 🤍</h3>
+        
+        <p>di hari bahagianya kamu ini, aku mau ikut untuk merayakan juga hehehe karena aku itu pacar kamu. asal kamu tau bul aku tu sayang banget sama kamu bul, aku mau selalu ngeusahain apapun yang bisa buat kamu seneng banget, bahagia banget, aman banget, nyaman banget sama aku. <i>i hope u like it yaw.</i></p>
+        
+        <p>aku mau ucapin kamu di hari bahagianya kamu ini hehehe, selamat bertambah umur ya pacarku yang paling cantik imut gemes mbull dan yang paling aku sayang. semoga selalu datang segala hal-hal yang baik untuk kamu dan keluarga kamu juga. dan jangan bosen untuk jadi hal baik ya sayangg karena kamu itu baik hati, kamu baik aku bisa liat itu hehehe, dan semoga semua yang kamu usahakan tersemogakan bulll dan jangan lupa aku selalu support kamu di semua kondisinya kamu.</p>
+        
+        <p>semoga makin sayang terus sama aku yaa dan semoga apapun itu kamu selalu dikelilingi oleh hal yang baik. aku selalu bangga sama kamu, selalu sayang sama kamu dan selalu maunya kamu hehe.</p>
+        
+        <p>cuman ituu huhuw aku bingung mau ngetik apa huhuw. <b>SELAMAT BERTAMBAHNYA UMUR, ZARAPETIRRRR 🤍</b></p>
+        
+        <p>hadiahnya menyusul sayangg xixixi. <b>I LOVE U IN EVERY UNIVERSE 🤍</b></p>
+        
+        <p style="font-weight: bold; color: #c9184a; margin-top: 18px; text-align: right;">from : nduttt</p>
+      </div>
+    </div>
+
+    <!-- 6. TOMBOL KIRIM PELUK & LOVE -->
+    <div class="glass-card" style="margin-bottom: 0;">
+      <h3 style="color: #d6336c; margin-bottom: 6px;">Kirim Peluk & Love ke Nduttt 🤗</h3>
+      <p style="font-size: 0.88rem; margin-bottom: 14px;">Pencet tombolnya berkali-kali buat hujan love putih!</p>
+      <button class="btn-primary" onclick="hujanLove()">Pencet Aku 🤍🤗</button>
+      <div id="love-count-text" class="love-counter">Love terkirim: 0 🤍</div>
+    </div>
+  </div>
+
+  <script>
+    // === ATUR PIN RAHASIA 4 ANGKA DI SINI ===
+    const PIN_RAHASIA = "1512"; 
+    let pinSekarang = "";
+
+    function updateTitikPin() {
+      for (let i = 1; i <= 4; i++) {
+        const dot = document.getElementById('dot-' + i);
+        if (i <= pinSekarang.length) {
+          dot.classList.add('filled');
+        } else {
+          dot.classList.remove('filled');
+        }
+      }
+    }
+
+    function pencetAngka(angka) {
+      if (pinSekarang.length < 4) {
+        pinSekarang += angka;
+        document.getElementById('error-msg').style.visibility = 'hidden';
+        updateTitikPin();
+
+        if (pinSekarang.length === 4) {
+          setTimeout(cekPinOtomatis, 200);
+        }
+      }
+    }
+
+    function hapusAngka() {
+      pinSekarang = pinSekarang.slice(0, -1);
+      document.getElementById('error-msg').style.visibility = 'hidden';
+      updateTitikPin();
+    }
+
+    function resetPin() {
+      pinSekarang = "";
+      document.getElementById('error-msg').style.visibility = 'hidden';
+      updateTitikPin();
+    }
+
+    function cekPinOtomatis() {
+      const welcomeBox = document.getElementById('welcome-screen');
+      const errorMsg = document.getElementById('error-msg');
+
+      if (pinSekarang === PIN_RAHASIA) {
+        welcomeBox.style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+        document.getElementById('music-btn').style.display = 'block';
+        
+        bgMusic.play().catch(err => console.log("Autoplay dicegah browser:", err));
+        confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+      } else {
+        errorMsg.style.visibility = 'visible';
+        welcomeBox.classList.remove('shake');
+        void welcomeBox.offsetWidth;
+        welcomeBox.classList.add('shake');
+        
+        setTimeout(() => {
+          pinSekarang = "";
+          updateTitikPin();
+        }, 450);
+      }
+    }
+
+    // --- EFEK HATI MELAYANG ---
+    function buatHatiMelayang() {
+      const container = document.getElementById('hearts-container');
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      const icons = ['💖', '💕', '✨', '🌸', '💗', '🤍', '🎉'];
+      heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 4 + 5) + 's';
+      heart.style.fontSize = (Math.random() * 0.8 + 1) + 'rem';
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }
+    setInterval(buatHatiMelayang, 450);
+
+    // --- KONTROL LAGU MP3 ---
+    const bgMusic = document.getElementById('bg-music');
+    bgMusic.volume = 1.0;
+
+    function toggleMusik() {
+      const btn = document.getElementById('music-btn');
+      if (bgMusic.paused) {
+        bgMusic.play();
+        btn.innerText = '🎵 Musik: ON';
+      } else {
+        bgMusic.pause();
+        btn.innerText = '🔇 Musik: OFF';
+      }
+    }
+
+    function percikanKecil() {
+      confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+    }
+
+    function bukaAlasan(element, teks) {
+      if (!element.classList.contains('revealed')) {
+        element.classList.add('revealed');
+        element.innerText = teks;
+        confetti({ particleCount: 30, spread: 50, origin: { y: 0.7 } });
+      }
+    }
+
+    function tiupLilin() {
+      const flame = document.getElementById('candle-flame');
+      const wishText = document.getElementById('wish-text');
+      const btnBlow = document.getElementById('btn-blow');
+
+      flame.innerText = '💨';
+      flame.style.animation = 'none';
+      wishText.innerText = 'Yeay! Semoga semua harapan & doamu terkabul ya Zarapetir! 🎉🤍';
+      btnBlow.innerText = 'Lilin Sudah Ditiup ✨';
+      btnBlow.style.background = '#adb5bd';
+      btnBlow.disabled = true;
+
+      confetti({ particleCount: 110, angle: 60, spread: 70, origin: { x: 0 } });
+      confetti({ particleCount: 110, angle: 120, spread: 70, origin: { x: 1 } });
+    }
+
+    function bukaSurat() {
+      const card = document.getElementById('letter-card');
+      const btn = document.getElementById('btn-letter');
+      
+      if (card.style.display === 'block') {
+        card.style.display = 'none';
+        btn.innerText = 'Buka Surat Buat Kamu 💌';
+      } else {
+        card.style.display = 'block';
+        btn.innerText = 'Tutup Surat 📪';
+        confetti({ particleCount: 70, spread: 75, origin: { y: 0.8 } });
+      }
+    }
+
+    let loveCount = 0;
+    function hujanLove() {
+      loveCount++;
+      document.getElementById('love-count-text').innerText = `Love terkirim: ${loveCount} 🤍🤗`;
+      
+      confetti({
+        particleCount: 45,
+        spread: 80,
+        colors: ['#ffffff', '#ff4d6d', '#ff8fa3'],
+        origin: { y: 0.85 }
+      });
+
+      const container = document.getElementById('hearts-container');
+      for (let i = 0; i < 6; i++) {
+        const h = document.createElement('div');
+        h.classList.add('floating-heart');
+        h.innerText = i % 2 === 0 ? '🤍' : '🤗';
+        h.style.left = (Math.random() * 80 + 10) + 'vw';
+        h.style.animationDuration = '3s';
+        h.style.fontSize = '1.8rem';
+        container.appendChild(h);
+        setTimeout(() => h.remove(), 3000);
+      }
+    }
+  </script>
+
+</body>
+</html>
